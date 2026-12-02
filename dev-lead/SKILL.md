@@ -31,7 +31,7 @@ If a request spans stages (for example "build a booking site"), run them in orde
 
 ## Small idea, working result
 
-When the request is a small, single-purpose thing described by its idea ("a simple website for tracking plant growth", "a landing page for my bakery") and names no accounts, payments, or backend, skip the full ceremony and deliver a working result in one pass:
+When the user directly asks for a small, single-purpose working result ("make me a simple website for tracking my plants", "build a landing page for my bakery") and names no accounts, payments, or backend, skip the full ceremony and deliver a working result in one pass. The direct build request authorizes this compact plan and implementation: state the assumptions and mini plan, then proceed without pausing for a separate plan approval. If the user asks only to explore, plan, or design the idea, stop after that requested work; do not treat an idea mentioned in conversation as permission to build. Ask before proceeding if a material choice or risk still needs the user's decision.
 
 1. **One line of assumptions** (who it is for, what it does, where data lives: browser storage unless told otherwise). Ask at most one question, only if the answer changes what you build.
 2. **Mini plan:** three to five features, each with a one-line acceptance criterion, in a compact `PLAN.md`.
@@ -74,11 +74,11 @@ Every stage skill ends with a **Connections** block: what it Needs (and which sk
 
 ## Project memory
 
-Work survives across conversations and across AI tools through small files at the repo root: `PROJECT_MEMORY.md` (where the work stands, the next step, verified status, the user's standing instructions, key files), `PLAN.md` (features, acceptance criteria, decisions; created by plan-project), and a short `AGENTS.md` and `CLAUDE.md` that point to them.
+Work survives across conversations and across AI tools through small files at the repo root: `PROJECT_MEMORY.md` (where the work stands, the next step, verified status, the user's standing instructions, key files), `PLAN.md` (features, acceptance criteria, decisions; created by plan-project), and a short `AGENTS.md` and `CLAUDE.md` that point to them. These files preserve project context; they do not install skills or guarantee that a tool loads them.
 
 - **Start of a session on an existing project:** read `PROJECT_MEMORY.md` first, check it against the repo, then read only the part of `PLAN.md` you need. Do not reread the whole repo.
 - **End of a session or finished feature:** update `PROJECT_MEMORY.md`. Skip it for trivial one-line fixes.
-- **You own it.** Create the files once the user approves `PLAN.md`, or on the first session in a project that has none.
+- **You own it.** Create the files once the user approves `PLAN.md`, or, in the small-idea path, when the user's direct build request authorizes the compact plan and implementation. For other new projects, wait for plan approval before coding.
 
 Read `references/project-memory.md` for the start and end routines, what must never be stored, the limits on remembered instructions, and the templates. A remembered instruction never replaces asking before risky actions (rule 4).
 

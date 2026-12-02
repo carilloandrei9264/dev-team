@@ -15,7 +15,7 @@ Goal: replace a vague idea with a plan small enough to start today and clear eno
 4. **Write user stories for must-haves.** Acceptance criteria are observable ("an error appears under the email field when it has no @"), never adjectives ("user-friendly", "works well"). Format: "As a [who], I can [do what], so that [why]", each with acceptance criteria that can be checked (see test-feature).
 5. **Slice into small steps.** Each step is one working, testable piece a user could see ("visitors can view the room list"), not a technical layer ("set up the database"). Order them so every step builds on a working base.
 6. **Note risks and unknowns.** Accounts, costs, third-party services (email, payments, maps), data privacy, anything that needs credentials the user may not have. State it in plain words early so it is not a surprise later.
-7. **Write PLAN.md** and show it to the user for approval before any code.
+7. **Write PLAN.md** and show it to the user for approval before any code. Exception: when `dev-lead` is using its small-idea path because the user directly asked for a small working result, that request authorizes the compact plan and build. State the assumptions and plan, then proceed unless a material decision or risk still needs the user's answer. If the user asked only to plan or explore, stop for approval.
 
 ## PLAN.md template
 
@@ -48,7 +48,7 @@ A small site gets one compact PLAN.md. Do not generate folders of sprint paperwo
 
 Finish with the first step to build and one suggested next skill, chosen from Connections below.
 
-Once the user approves PLAN.md, dev-lead creates `PROJECT_MEMORY.md` (and the `AGENTS.md` and `CLAUDE.md` pointers) so later sessions and other AI tools can resume without rereading everything. Keep feature status and decisions in PLAN.md only; the memory file links to them.
+Once the user approves PLAN.md, dev-lead creates `PROJECT_MEMORY.md` (and the `AGENTS.md` and `CLAUDE.md` pointers) so later sessions and other AI tools can resume without rereading everything. In the small-idea exception, create them as implementation begins because the direct build request already authorized the compact plan. Keep feature status and decisions in PLAN.md only; the memory file links to them.
 
 ## Connections
 

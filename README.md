@@ -80,8 +80,11 @@ Work survives across conversations and across AI tools (Claude, Codex, Cursor, o
 
 Each skill folder is standalone. Copy the complete folder, including its `SKILL.md` and any `references/` files, so its guidance remains available.
 
+- **Codex:** copy the skill folders into `.agents/skills/` in a project, or `~/.agents/skills/` for your user account. Codex discovers skills in these locations; run `/skills` to check they are available. See the [Codex skills guide](https://developers.openai.com/codex/skills/).
+- **Cursor:** copy the folders into `.agents/skills/` or `.cursor/skills/` in a project, or `~/.agents/skills/` or `~/.cursor/skills/` for your user account. `.agents/skills/` is shared with Codex. See [Cursor's Agent Skills guide](https://cursor.com/docs/context/skills).
 - **Claude Code:** copy the folders into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project). Restart or refresh.
 - **Claude.ai:** zip each skill folder separately. Keep the folder at the archive root (for example, `dev-lead/SKILL.md`) and include its `references/` folder if present. Upload under Settings > Capabilities > Skills. Upload `dev-lead` first, then the stage skills.
+- **Check discovery:** after installing, ask the agent to list the available skills or invoke `dev-lead` explicitly. Skill discovery and automatic routing vary by product and version; a shared skill format does not guarantee identical behavior.
 - Read each `SKILL.md` before installing anything. Skills are instructions your AI will follow, including ones you download from others.
 
 ## Check the pack
@@ -96,7 +99,7 @@ These checks verify skill metadata, router and README coverage, referenced local
 
 For small-site feature work, the pack starts with a short set of observable acceptance checks and the project's existing lightweight test tools. Browser testing is an additional step when browser tools are available, not a prerequisite. Reports keep code completion, browser verification, CI verification, and deployment as separate milestones.
 
-For a manual routing smoke test, install the skills and try these requests in Claude Code or Claude.ai. Confirm the indicated skill or skills are selected:
+For a manual routing smoke test, install the skills and try these requests in a skills-compatible agent. Confirm the indicated skill or skills are selected:
 
 1. "I want to build a booking site for a small dental clinic. Help me plan it." (`plan-project`)
 2. "What stack should I use for this? I'm a beginner." (`design-architecture`)
@@ -109,6 +112,8 @@ For a manual routing smoke test, install the skills and try these requests in Cl
 9. "Write a README and API docs for this project." (`write-docs`)
 10. In a project that has `PROJECT_MEMORY.md`: "Continue where we left off." (`dev-lead` reads the memory first, then the stage skill its next step names)
 11. "Make me a simple website for tracking my plant growth." (`dev-lead` small-idea path: assumptions, compact plan, `design-ui` concept with a plant-themed `DESIGN.md`, build, browser check)
+
+For a repeatable check of **work quality**, not just routing, use the fixed prompts and scorecard in [`tests/agent-evaluation.md`](tests/agent-evaluation.md). Run each case in a fresh copy of the same starting project for each agent. These are manual evaluations: the unittest suite checks pack structure, while real agent behavior depends on the model, tools, and environment.
 
 ## Improve it
 
