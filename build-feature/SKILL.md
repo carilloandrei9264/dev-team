@@ -15,6 +15,7 @@ Goal: make the smallest correct change that delivers the feature, prove it works
 
 ## While building
 
+- **Craft bar.** Read `references/craft.md` once per session before writing code. Never invent an API, package, or fact: verify it exists in the installed version. Prefer plain code a maintainer would have written over plausible extras (speculative abstractions, defensive noise, narrating comments, generic names).
 - **Smallest change that fully solves it.** No extra files, libraries, settings, or features that were not asked for. If a dependency is tempting, say why and let the user decide.
 - **Test first when behavior changes.** Write a failing test from the acceptance criteria, then the code to pass it (details in test-feature).
 - **Frontend:** for any new page or screen, use design-ui first for hierarchy, states, and accessibility. Build from its DESIGN.md: put the tokens in CSS variables and use only those (no raw colors or font names in components), show the concept only where DESIGN.md puts it (signature parts, empty and success states, copy), and keep forms, labels, and navigation plain. Then: semantic HTML, responsive from phone up, visible keyboard focus, alt text, sufficient contrast, loading and error and empty states for anything that fetches data. Keep the existing design direction; do not restyle pages the user already approved.
@@ -25,7 +26,7 @@ Goal: make the smallest correct change that delivers the feature, prove it works
 
 ## Finishing a feature
 
-1. Run the project's tests, linter, and build. Read the output. Fix what fails.
+1. Run the project's tests, linter, and build. Read the output. Fix what fails. Then read your own diff using the checklist at the end of `references/craft.md`, and run the review-code slop scan if it is installed.
 2. Walk the real user flow once (browser or API call), not just the unit tests.
 3. Update PLAN.md: mark the feature status and note any decisions. Update PROJECT_MEMORY.md: what is done, the next step, the verified milestones, and any new gotcha or standing instruction the user gave. If the change affects setup, configuration, or an API, use write-docs to update the README or API docs in the same change.
 4. Report what changed and the code, browser, CI, and deployed statuses separately, following dev-lead's reporting format. Name any checks not run and why; a local check does not imply CI or browser verification, and a successful build does not imply deployment.

@@ -29,6 +29,19 @@ For a small site, keep verification lightweight: turn the requested behavior int
 5. **Run the whole suite**, not just the new test. Read the output. Report counts: passed, failed, skipped.
 6. **Walk the real flow** once for anything user-facing: use browser tools when available, otherwise use real API calls or the simplest applicable acceptance check. If a browser check is useful but browser tools are unavailable, say it was not run and give the exact steps the user can follow.
 
+## Tests that only look like tests
+
+A suite can be large and prove nothing. Avoid:
+
+- Assertions that cannot fail: `expect(result).toBeDefined()`, `assert True`, checking only that nothing threw.
+- Mocking the thing under test, or mocking so much that the test checks the mocks.
+- Expected values computed with the same logic as the code, so a bug appears on both sides.
+- Giant snapshots nobody reads; they get regenerated, not reviewed.
+- Names like `test1` or `works correctly`. Name the behavior: `rejects a booking that overlaps an existing one`.
+- Only the happy path, and `sleep` calls standing in for waiting on a condition.
+
+For each test ask: what bug would make this fail? If you cannot name one, rewrite it.
+
 ## When a test fails
 
 Treat it as information. Read the full error, decide whether the code or the test is wrong, and fix the cause. Never delete, skip, or loosen a test just to turn it green, unless it was wrong and you explain why.

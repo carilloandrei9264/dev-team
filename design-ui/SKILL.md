@@ -27,7 +27,7 @@ Choose a direction deliberately and write it in a short `DESIGN.md`: mood in thr
 - **Color:** one primary, one accent, neutrals, plus semantic colors for success, warning, error. Store them as tokens (CSS variables), not scattered hex values. Check contrast with a measurement: 4.5:1 for body text, 3:1 for large text and UI controls.
 - **Spacing:** pick a scale (for example 4, 8, 12, 16, 24, 32, 48) and use only those. Consistent spacing does more for polish than decoration.
 - **Layout:** align to a grid, group related things, and use whitespace to separate groups rather than borders everywhere.
-- **Avoid the generic AI look:** the centered headline over three icon cards and a soft purple gradient. Ask what is distinctive about this client and let it shape layout, imagery, and tone; the concept step above is how.
+- **Avoid the generic AI look:** the centered headline over three icon cards and a soft purple gradient are only the most visible tells. Read `references/anti-slop.md` before building: it lists the tells for layout, color, type, components, imagery, copy, data, and interaction, what to do instead, and a hand-off audit. The rule is that every visible choice has a reason tied to this product; a banned default replaced by another unchosen default is still slop.
 - **Match the context:** dashboards and admin screens favor clarity, density, and consistency. Marketing pages and portfolios can take more personality.
 
 ## 3. Build the details people feel
@@ -54,7 +54,7 @@ For iOS or cross-platform apps, apply the same UX principles (hierarchy, states,
 
 ## 7. Review before handing off
 
-Look at the rendered result, not just the code, when visual inspection tools are available. Check hierarchy (is the primary action obvious?), consistency (spacing, type, color), all states, contrast, keyboard path, and phone layout.
+Look at the rendered result, not just the code, when visual inspection tools are available. Run the audit in `references/anti-slop.md` (swap test, copy read-aloud, squint test, count of radii, sizes, and shadows, stress content). Check hierarchy (is the primary action obvious?), consistency (spacing, type, color), all states, contrast, keyboard path, and phone layout.
 
 If browser or device inspection is blocked, do not imply the visuals were verified. Record the limitation and leave specific manual checks for the user, tailored to the screen. At minimum, list the viewport sizes to inspect, the primary flow and its loading/empty/error/success states, keyboard navigation and visible focus, and any contrast or touch-target measurements still needed.
 

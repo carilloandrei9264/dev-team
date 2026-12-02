@@ -21,6 +21,7 @@ Goal: catch the problems that matter before they ship, and say them clearly enou
 4. **Design and readability.** Clear names, small functions, no duplication that will hurt, follows the project's conventions, no unrequested extras.
 5. **Performance.** Only flag what is measurable or obviously wasteful: queries in loops, missing indexes on filtered columns, unbounded lists, large unoptimized images or bundles.
 6. **Accessibility and UX** for frontend changes: keyboard use, contrast, labels, states for loading/error/empty.
+7. **Unchosen defaults and unverified claims.** Look for work that reads as generated: invented APIs or packages, speculative abstractions, swallowed errors, narrating comments, generic names, placeholder or fake content, stock marketing copy, and templated visuals (centered hero over three icon cards, indigo gradients, uniform cards). Judge the artifact, never the author: do not guess whether a person or an AI wrote it, and never say so. The problem is code and design nobody decided on, whoever typed it.
 
 ## Output format
 
@@ -43,6 +44,17 @@ Good
 ```
 
 Do not pad with style nits when real problems exist. If nothing is wrong, say so briefly. Be clear about what you did not review (files skipped, no runtime check).
+
+## The slop scan
+
+`scripts/slop_scan.py` in this skill's folder scans a project for mechanical tells (truncation markers, interpolated SQL, swallowed errors, clickable divs, images without alt, fake data, stock copy, indigo gradients, decorative emoji, debug output, CSS sprawl):
+
+```
+python scripts/slop_scan.py path/to/project
+python scripts/slop_scan.py path/to/project --strict   # exit 1 on any high finding
+```
+
+It is a smell detector. Read each finding in context and decide: fix it, or keep it and say why. A deliberate choice can be marked on its line with `slop-ok` and a reason. A clean scan proves nothing about design quality, logic, or security; do not report it as approval. If Python or the folder is unavailable, review by hand against item 7 above.
 
 ## Receiving review feedback
 

@@ -34,6 +34,7 @@ A short design note: stack and why, folder tree, data model, API list (if any), 
 - Storing secrets or API keys in frontend code.
 - Authorization checked only in the browser.
 - A database chosen because it is fashionable rather than because of the data shape.
+- Layers and tools with no stated need: Controller, Service, Repository, and DTO for a three-table app; a cache, queue, ORM, or auth provider nobody asked for. Each component must answer a requirement in PLAN.md.
 
 ## Connections
 

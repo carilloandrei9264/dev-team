@@ -44,6 +44,26 @@ That writes a throwaway `style-gallery.html` in the current folder (web fonts ar
 
 Given only an idea ("a simple website for tracking plant growth"), `dev-lead` takes the small-idea path: one line of assumptions, a compact plan, a design concept, then a working build checked in the browser. The concept step lives in `design-ui/references/concept.md`. It collects the subject's vocabulary, picks one central metaphor that carries information (for plants: growth is a stem that gets taller), and translates it into palette, type, shape, imagery, components, and copy. It then picks and retunes a catalog style and records everything in `DESIGN.md`, so `build-feature` builds from tokens and the next session does not guess. The guardrails keep usability first: the theme goes on decoration and states, while navigation, forms, and labels stay plain. Four worked examples (plant tracker, coffee roaster, bedtime reading app, invoice tracker) show the output, and the tests check their palettes for contrast.
 
+## Quality bar: avoiding generated-looking work
+
+The pack treats "looks AI-generated" as a defect to prevent and check, not a style to hope for. The core idea: slop is a surface made of defaults nobody chose, and unverified claims. So the rules ask for a reason behind each choice, because a plain blacklist just produces the next template.
+
+| Where | What it adds |
+|-------|--------------|
+| `dev-lead` rule 8 and the **Craft** report line | The shared bar: never invent, every choice has a reason, no filler, and evidence of a scan before "done" |
+| `design-ui/references/anti-slop.md` | Frontend tells (layout, color, type, components, imagery, copy, data, interaction), what to do instead, craft details, and a hand-off audit |
+| `build-feature/references/craft.md` | Code tells for backend and frontend, "never invent" rules for APIs and packages, and a self-review checklist |
+| `review-code` item 7 and `scripts/slop_scan.py` | A reviewer check, plus a standard-library scanner for the mechanical tells |
+| `test-feature`, `write-docs`, `design-architecture`, `plan-project` | Short rules for hollow tests, generic docs, unneeded layers, and vague acceptance criteria |
+
+Run the scanner on any project:
+
+```
+python review-code/scripts/slop_scan.py path/to/project
+```
+
+It flags truncation markers, interpolated SQL, swallowed errors, clickable divs, images without alt, fake data, stock copy, indigo gradients, decorative emoji, debug output, and CSS sprawl. These are smells, not verdicts: a clean scan does not mean the work is good. Mark a deliberate choice on its line with `slop-ok` and a reason.
+
 ## Project memory
 
 Work survives across conversations and across AI tools (Claude, Codex, Cursor, others) through small files in the project itself, not in this pack:
@@ -72,7 +92,7 @@ Run the local integrity checks with Python 3:
 python -m unittest discover -s tests
 ```
 
-These checks verify skill metadata, router and README coverage, referenced local Markdown files, the Connections blocks and the generated skill map, the visual style catalog, the idea-to-design concept guide, and that the project-memory templates keep their required sections. They check pack structure, not whether an AI selects the right skill.
+These checks verify skill metadata, router and README coverage, referenced local Markdown files, the Connections blocks and the generated skill map, the visual style catalog, the idea-to-design concept guide, the quality-bar guides and slop scanner, and that the project-memory templates keep their required sections. They check pack structure, not whether an AI selects the right skill.
 
 For small-site feature work, the pack starts with a short set of observable acceptance checks and the project's existing lightweight test tools. Browser testing is an additional step when browser tools are available, not a prerequisite. Reports keep code completion, browser verification, CI verification, and deployment as separate milestones.
 

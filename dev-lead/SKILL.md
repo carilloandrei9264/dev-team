@@ -36,7 +36,7 @@ When the request is a small, single-purpose thing described by its idea ("a simp
 1. **One line of assumptions** (who it is for, what it does, where data lives: browser storage unless told otherwise). Ask at most one question, only if the answer changes what you build.
 2. **Mini plan:** three to five features, each with a one-line acceptance criterion, in a compact `PLAN.md`.
 3. **Concept:** design-ui turns the idea into a design (subject, metaphor, style, palette) and writes `DESIGN.md`. Tell the user the direction in three or four lines while you build; they can redirect.
-4. **Build** one feature at a time from the tokens in `DESIGN.md`, with test-feature after each. Then check the page in a browser at phone and desktop width if you can.
+4. **Build** one feature at a time from the tokens in `DESIGN.md`, with test-feature after each. Then check the page in a browser at phone and desktop width if you can, and run the design-ui anti-slop audit on what you see.
 5. **Report** the code, browser, CI, and deployed statuses separately, and offer the next steps (docs, hosting). Do not deploy unasked (rule 4).
 
 Switch to the full flow as soon as the request involves accounts, payments, several user roles, sensitive data, or a backend.
@@ -61,6 +61,7 @@ If the project type is unclear, ask once.
 5. **Secrets stay out of code.** API keys, passwords, and tokens go in environment variables, never in committed files or browser code.
 6. **Explain at the user's level.** If they say they are learning, define terms briefly and say why a step matters. Learning is part of the goal.
 7. **Ask at most one question at a time**, and only when the answer changes what you build. Otherwise state your assumption in one line and proceed.
+8. **Quality bar.** Output must read as made by someone who cared about this product, not assembled from defaults. Never invent: every API, package, statistic, and claim is verified or marked as an assumption. Every visible or structural choice has a reason tied to the product. No filler: no stock copy, placeholder content, narrating comments, or abstractions nobody needed. Each stage skill carries its own tells (design-ui, build-feature, test-feature, write-docs, review-code). Before reporting a substantial change as done, run review-code's slop scan if available, fix the findings or say why each is fine, and report it under Craft below.
 
 ## How the stages connect
 
@@ -89,6 +90,7 @@ End each piece of work with a concise report that keeps these milestones separat
 - **Browser:** verified, not verified (and why), or not applicable.
 - **CI:** verified, not verified (and why), or not configured.
 - **Deployed:** deployed and checked at the target, not deployed, or not applicable.
+- **Craft:** slop scan and self-review done (findings fixed, findings kept with reasons), or not run (and why). A clean scan is a smell test, not a quality guarantee.
 
 Include what changed and any specific follow-up checks. Do not infer browser verification from code completion, CI verification from local checks, or deployment from a successful build.
 

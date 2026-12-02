@@ -16,6 +16,15 @@ Goal: someone who has never seen this project can understand it, run it, and cha
 - **One source of truth.** Link to other docs instead of copying them, so they cannot drift apart.
 - **Never put secrets in docs.** Use placeholders like `YOUR_API_KEY` and point to `.env.example`.
 
+## Docs that do not read as generated
+
+- The first sentence says what the project is and who it is for, in plain words. No "Welcome to", no "a comprehensive, powerful solution".
+- Every command was run, or is marked unverified. Invented flags and version numbers are the usual failure.
+- Include what is specific to this project: the gotcha, the odd setup step, why a decision was made. Delete anything that could sit in any other README.
+- No emoji headings, no badge walls, no file-tree dump of every file, no "Contributions are welcome!" without a CONTRIBUTING file behind it. Omit a section with nothing true to put in it.
+- Prefer concrete over adjectives: "starts in under a second on a 2019 laptop" if measured, otherwise nothing.
+- Changelog entries describe what changed for the reader, not the commit list.
+
 ## Pick the document
 
 | Need                          | Document                         | Where                    |
